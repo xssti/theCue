@@ -1,50 +1,38 @@
-# Welcome to your Expo app 👋
+# 🎬 The Cue
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+**The Cue** is a minimalist, disciplined cinema discovery app built with React Native and Expo. Unlike traditional movie apps that encourage infinite scrolling and decision fatigue, The Cue provides exactly **one** high-quality movie recommendation every 24 hours.
 
-## Get started
+![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)
+![React Native](https://img.shields.io/badge/React_Native-61DAFB?logo=react&logoColor=black)
+![Expo](https://img.shields.io/badge/Expo-000020?logo=expo&logoColor=white)
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## ✨ Key Features
 
-2. Start the app
+* **Gallery Aesthetic:** A focused, high-contrast UI designed to treat movie posters as pieces of art.
+* **Deterministic Daily Selection:** Uses a date-based seeding algorithm to ensure a consistent, synchronized "Movie of the Day" across all users.
+* **One-and-Done Philosophy:** Once a user marks a movie as "Already Watched," the app locks for the day, encouraging digital wellbeing with a "Take a break and read a book" reminder.
+* **Persistent Memory:** Leverages `AsyncStorage` to track user history and prevent duplicate recommendations over time.
+* **Curated Vault:** Connects to the TMDB API to discover high-rated classics and hidden gems from the last 50 years of cinema.
 
-   ```bash
-   npx expo start
-   ```
+---
 
-In the output, you'll find options to open the app in a
+## 🛠️ Tech Stack
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+* **Frontend:** React Native (Expo Router)
+* **Styling:** StyleSheet API with Linear Gradients
+* **Data Fetching:** Fetch API / TMDB REST API
+* **Storage:** @react-native-async-storage/async-storage
+* **Deployment:** Configured for EAS (Expo Application Services) / TestFlight
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+---
 
-## Get a fresh project
+## 🚀 Technical Deep Dive
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### Deterministic Logic
+To prevent random shuffling every time the app opens, I implemented a stable seed based on the current calendar date:
+```javascript
+const now = new Date();
+const dateSeed = now.getDate() + now.getMonth() + now.getFullYear();
+// This seed determines the page and index, ensuring 24-hour stability.
